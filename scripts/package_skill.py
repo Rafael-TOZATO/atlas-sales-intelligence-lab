@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a portable Agensi Agent Skill ZIP without application secrets."""
+"""Build a clean Agensi Agent Skill ZIP without application data or dependencies."""
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -7,7 +7,6 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist" / "insights-playground-52-agensi.zip"
 INCLUDE = [
     "SKILL.md",
-    "README.md",
     "scripts/insights_analyzer.py",
     "docs/quickstart.md",
     "docs/data-dictionary.md",
