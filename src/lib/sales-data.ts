@@ -1,3 +1,6 @@
+import atlasSalesCsv from '../../atlas-vendas.csv?raw';
+import Papa from 'papaparse';
+
 export const products = ['Paseo', 'VTT', 'Velo', 'Amarilla', 'Montana', 'Carretera'];
 export const categories = ['Governo', 'Pequenas empresas', 'Empresas', 'Mercado intermediário', 'Parceiros'];
 export const regions = ['Estados Unidos', 'Canadá', 'França', 'Alemanha', 'México'];
