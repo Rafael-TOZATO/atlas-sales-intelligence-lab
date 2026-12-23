@@ -38,22 +38,25 @@ A aplicação inclui as rotas `/`, `/produtos`, `/regioes` e `/rh`. O dashboard 
 
 ## Executar localmente
 
-Requisitos: Node.js 24.x e npm 11.x.
+Requisitos: Node.js 24.x e Bun 1.4 ou superior. npm 11 também é aceito.
 
 ```bash
-npm install
-npm run dev
+bun install --frozen-lockfile
+bun run dev
 ```
+
+Alternativa com npm: `npm install` e `npm run dev`.
 
 Verificações:
 
 ```bash
-npm audit --audit-level=high
-npm run lint
-npm run typecheck
-npm test
-npm run build
+bun audit --audit-level=high
+bun run lint
+bun run typecheck
+bun run test
+bun run build
 python3 -m unittest discover -s tests -v
+bun run package:skill
 ```
 
 ## Analisar um CSV com Python
