@@ -4,7 +4,9 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { Button } from '@/components/ui/button';
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@/components/ui/select';
 import { DashboardShell } from '@/components/dashboard-shell';
-import { departments, hrProjects, initialHrFilters, filterHr, summarizeHr, hrCsv, type HrFilters } from '@/lib/hr-data';
+import { CsvImportDialog } from '@/components/csv-import-dialog';
+import { useDashboardData } from '@/components/dashboard-data';
+import { initialHrFilters, filterHr, summarizeHr, hrCsv, type HrFilters } from '@/lib/hr-data';
 import { number } from '@/lib/sales-data';
 
 const referenceUrl = 'https://github.com/Rafael-TOZATO/dashboard-gestao-recursos-humanos-dio-santander-main';
@@ -17,6 +19,9 @@ function HrTip({ active, payload, label, unit = '' }: { active?: boolean; payloa
 }
 const axisTick = { fill: 'var(--muted-foreground)', fontSize: 10 };
 export function HrDashboard() {
+  const { hr } = useDashboardData();
+  const departments = [...new Set(hr.employees.map(employee => employee.department))].sort();
+  const hrProjects = [...new Set(hr.assignments.map(assignment => assignment.project))].sort();
   const [filters, setFilters] = useState<HrFilters>(initialHrFilters);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
@@ -24,7 +29,7 @@ export function HrDashboard() {
   const [descending, setDescending] = useState(false);
   const [exported, setExported] = useState(false);
   const [projectMetric, setProjectMetric] = useState<'hours' | 'employees'>('hours');
-  const data = useMemo(() => filterHr(filters), [filters]);
+  const data = useMemo(() => filterHr(filters, hr), [filters, hr]);
   const sums = summarizeHr(data);
   const update = (key: keyof HrFilters, value: string) => { setFilters(f => ({ ...f, [key]: value })); setPage(0); };
   const departmentData = departments.map(name => ({ name, employees: data.people.filter(e => e.department === name).length, Feminino: data.people.filter(e => e.department === name && e.sex === 'Feminino').reduce((s,e) => s + e.salary, 0), Masculino: data.people.filter(e => e.department === name && e.sex === 'Masculino').reduce((s,e) => s + e.salary, 0) })).filter(d => d.employees > 0);
@@ -44,7 +49,7 @@ export function HrDashboard() {
     { label: 'Horas trabalhadas', value: `${number(sums.hours)} h`, icon: Clock3, detail: 'Alocações selecionadas' },
   ];
   return <DashboardShell view="hr">
-    <div className="page-heading"><div><h1>Gestão de Recursos Humanos</h1><p className="subtitle">Pessoas, projetos e alocação <span className="mx-2">·</span>{filters.department === 'all' ? 'Todos os departamentos' : filters.department}</p></div><div className="page-actions flex gap-2"><Button variant="outline" className="action-button" onClick={() => { setFilters(initialHrFilters); setSearch(''); setPage(0); setSort('id'); setDescending(false); }}><RotateCcw />Redefinir</Button><Button className="action-button" onClick={exportData}>{exported ? <Check /> : <Download />}{exported ? 'Exportado' : 'Exportar CSV'}</Button></div></div>
+    <div className="page-heading"><div><h1>Gestão de Recursos Humanos</h1><p className="subtitle">Pessoas, projetos e alocação <span className="mx-2">·</span>{filters.department === 'all' ? 'Todos os departamentos' : filters.department}</p></div><div className="page-actions flex gap-2"><CsvImportDialog kind="hr" onImported={() => { setFilters(initialHrFilters); setSearch(""); setPage(0); }} /><Button variant="outline" className="action-button" onClick={() => { setFilters(initialHrFilters); setSearch(''); setPage(0); setSort('id'); setDescending(false); }}><RotateCcw />Redefinir</Button><Button className="action-button" onClick={exportData}>{exported ? <Check /> : <Download />}{exported ? 'Exportado' : 'Exportar CSV'}</Button></div></div>
     <div className="hr-reference"><ExternalLink size={13} /><span>Base demonstrativa reconstruída <span className="mx-1">·</span><a href={referenceUrl} target="_blank" rel="noopener noreferrer">Referência DIO · Santander</a></span></div>
     <div className="filters hr-filters"><HrSelect label="Departamento" value={filters.department} options={departments} onChange={v => update('department',v)} /><HrSelect label="Projeto" value={filters.project} options={hrProjects} onChange={v => update('project',v)} /><HrSelect label="Sexo" value={filters.sex} options={['Feminino','Masculino']} onChange={v => update('sex',v)} /></div>
     <div className="kpis hr-kpis">{cards.map(k => <article className="metric-card" key={k.label}><div className="metric-top">{k.label}<span className="metric-icon"><k.icon size={15} /></span></div><div className="metric-value">{k.value}</div><div className="metric-bottom">{k.detail}</div></article>)}</div>
