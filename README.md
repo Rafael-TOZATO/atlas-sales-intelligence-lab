@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="1795618315052.gif" alt="Insights Playground — Atlas Sales Intelligence" width="100%" />
+  <img src="1795618315052.gif" alt="Atlas Sales Intelligence Lab" width="100%" />
 </p>
 
 <p align="center">
@@ -18,9 +18,9 @@
   <img src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3" />
 </p>
 
-# Insights Playground — Atlas Sales Intelligence
+# Atlas Sales Intelligence Lab
 
-Ecossistema de inteligência comercial para exploração de vendas, análise de rentabilidade, comparação de produtos e regiões e interpretação de KPIs. O repositório reúne uma aplicação web interativa e uma Agent Skill com procedimento analítico reproduzível.
+Ambiente de desenvolvimento e demonstração de inteligência comercial para exploração de vendas, análise de rentabilidade, comparação de produtos e regiões e interpretação de KPIs. O projeto reúne uma aplicação web interativa e uma Agent Skill com procedimento analítico reproduzível.
 
 ## Capacidades
 
