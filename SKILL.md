@@ -42,7 +42,7 @@ Use esta skill para análise de vendas, receita, custos, lucro bruto, margem, de
 2. Informe USD somente quando a coluna de origem ou o usuário identificar explicitamente essa moeda. Não converta moedas sem taxa, data e fonte informadas.
 3. A base de RH do repositório é sintética e anonimizada. Salários são unidades monetárias sem moeda ou período histórico confirmado. Não inferir atributos individuais nem tomar decisões de emprego com esses dados.
 4. O dashboard não é ERP, CRM, data warehouse ou serviço de atualização automática. Não afirmar integração externa ou persistência remota sem evidência.
-5. A skill distribuída pela Agensi inclui a aplicação web completa e o analisador CSV local. O comprador pode executar a aplicação localmente com Node.js 24 e npm 11, ou utilizar o analisador Python diretamente pelo agente. Nenhum dos fluxos exige Vercel, API externa ou credenciais.
+5. A skill distribuída pela Agensi inclui a aplicação web completa e o analisador CSV local. O comprador pode executar a aplicação localmente com Node.js 24 e Bun 1.4 ou npm 11, ou utilizar o analisador Python diretamente pelo agente. Nenhum dos fluxos exige Vercel, API externa ou credenciais.
 6. Recomendações apoiam decisões; aprovação e execução pertencem à gestão responsável.
 
 ## Procedimento analítico
