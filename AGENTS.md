@@ -1,17 +1,28 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+# Diretrizes de engenharia e governança
 
-## Dashboard architecture
-- Use deterministic local financial mock records and derive every KPI, chart, table and CSV from the same filtered records to keep analyses consistent.
-- Keep sales content in its shared presentation module and all dashboard routes in DashboardShell with semantic CSS tokens so navigation and styling remain consistent.
+## Escopo do produto
+- Manter o projeto como ecossistema de inteligência comercial Atlas Sales Intelligence e Agent Skill `insights-playground-52`.
+- Não incorporar conteúdo ou funcionalidades de outras skills sem relação direta com inteligência comercial.
+- Preservar a separação entre modelo comercial e modelo demonstrativo de RH.
 
-- Keep HR employees and project assignments in a separate deterministic local model; derive filtered KPIs, charts and CSV from distinct employees and scoped assignments to avoid double counting.
-- Label HR reconstructed rows as simulated, use anonymous IDs and salary units without asserting a currency or historical period because the repository does not expose raw records.
+## Integridade analítica
+- Derivar KPIs, gráficos, tabelas e exportações do mesmo conjunto filtrado.
+- Calcular margem agregada a partir de lucro e receita agregados; nunca somar margens.
+- Não subtrair descontos duas vezes nem confundir lucro bruto com lucro líquido.
+- Identificar claramente dados demonstrativos, hipóteses e recomendações.
+- Não inventar moeda, período, fonte, causalidade ou resultados empresariais.
+- Não tratar o modelo sintético de RH como dado real de colaboradores.
+
+## Importação e segurança
+- Validar estrutura, limites, tipos e consistência antes de substituir dados.
+- Preservar a base ativa quando a validação falhar.
+- Não incluir segredos, credenciais, dados pessoais ou dados empresariais confidenciais no repositório.
+- Não transmitir arquivos para serviços externos sem autorização explícita.
+- Não declarar certificação, auditoria ou conformidade sem evidência formal.
+
+## Desenvolvimento
+- Manter TypeScript estrito e componentes acessíveis/responsivos.
+- Adicionar testes para novos cálculos, regras de importação e fluxos críticos.
+- Executar lint, typecheck, testes, analisador Python e build antes de integrar.
+- Utilizar pull requests; não reescrever histórico publicado nem fazer force push.
+- Não introduzir dependências sem necessidade técnica documentada.

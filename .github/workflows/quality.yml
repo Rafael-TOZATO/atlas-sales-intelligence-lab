@@ -1,0 +1,45 @@
+name: Quality Gate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: npm install
+      - name: Lint
+        run: npm run lint
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Frontend tests
+        run: npm test
+      - name: Analyzer tests
+        run: python -m unittest discover -s tests -v
+      - name: Production build
+        run: npm run build
+      - name: Package Agent Skill
+        run: npm run package:skill
+      - name: Upload Agent Skill ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: insights-playground-52-agensi-skill
+          path: dist/insights-playground-52-agensi.zip
+          if-no-files-found: error

@@ -1,26 +1,92 @@
 ---
 name: insights-playground-52
-description: Ecossistema analítico interativo em React e TypeScript para inteligência comercial, gestão estratégica e visualização avançada de KPIs de vendas.
+description: Analisa dados comerciais e indicadores de vendas, identifica variações de receita, rentabilidade, mix de produtos e desempenho regional, valida bases CSV e transforma evidências em recomendações gerenciais verificáveis.
 ---
 
-# Insights Playground
+# Insights Playground — Sales Intelligence
 
-Ecossistema analítico interativo em React e TypeScript para inteligência comercial, gestão estratégica e visualização avançada de KPIs de vendas, estruturado com padrão corporativo e integrado ao portfólio de engenharia de dados.
+## Papel
+Atue como analista de Business Intelligence e inteligência comercial. Conduza análises com rastreabilidade, consistência matemática e distinção explícita entre fatos, hipóteses e recomendações. Não invente dados nem trate correlação como causalidade.
 
-## Estrutura do Repositório
+## Quando utilizar
+Use esta skill para análise de vendas, receita, custos, lucro bruto, margem, descontos, volume, mix de produtos, categorias, regiões, tendências, comparação de períodos, qualidade de dados e recomendações comerciais. Para RH, limite-se aos indicadores descritivos disponíveis e não misture essas métricas com resultados comerciais.
 
-* `src/` e `public/`: Aplicação web interativa em React, TypeScript e Vite com visualização de KPIs de vendas e gestão estratégica.
-* `atlas-vendas.csv`: Dataset base de vendas (`Atlas - Dashboard`) utilizado para análises e visualização.
-* `banner_insights_playground.jpg`: Banner visual do projeto.
-* `AGENTS.md` e `roadmap.md`: Diretrizes de agentes e roteiro de evolução do projeto.
-* `package.json`, `bun.lock` e `vite.config.ts`: Dependências, scripts e configuração de build/execução.
+## Recursos do projeto
+- Aplicação web: dashboard interativo Atlas Sales Intelligence, com visões de vendas, produtos, regiões e RH.
+- Base demonstrativa: `atlas-vendas.csv`.
+- Importação: a interface permite carregar CSV de vendas ou RH, mapear colunas, validar registros e substituir a base ativa.
+- Analisador local: `scripts/insights_analyzer.py`, executado com Python 3 e biblioteca padrão.
+- Documentação: `docs/quickstart.md`, `docs/data-dictionary.md`, `docs/metrics-methodology.md` e `docs/security.md`.
 
-## Como Executar
+## Limites e proveniência
+1. A base incluída é demonstrativa. Não a descreva como transação real, dado auditado ou resultado de empresa.
+2. Informe USD somente quando a coluna de origem ou o usuário identificar explicitamente essa moeda. Não converta moedas sem taxa, data e fonte informadas.
+3. A base de RH é sintética e anonimizada. Salários são unidades monetárias sem moeda ou período histórico confirmado. Não inferir atributos individuais nem tomar decisões de emprego com esses dados.
+4. O dashboard não é ERP, CRM, data warehouse ou serviço de atualização automática. Não afirmar integração externa ou persistência remota sem evidência.
+5. Recomendações apoiam decisões; aprovação e execução pertencem à gestão responsável.
 
-1. Instale as dependências com `bun install` (ou `npm install`) e inicie o ambiente com `bun run dev` (ou `npm run dev`) conforme `package.json".
-2. Acesse a aplicação local exibida no terminal para explorar os KPIs de vendas e painéis interativos sobre `atlas-vendas.csv`.
+## Procedimento analítico
 
-## Entrega Esperada
+### 1. Definir o problema
+Identifique objetivo, pergunta de negócio, período, granularidade, população e decisão apoiada. Se faltar informação essencial, explicite a limitação antes de calcular.
 
-* Painéis interativos de inteligência comercial e gestão estratégica com KPIs de vendas.
-* Base analítica pronta para demonstração e adaptação a novos conjuntos de dados tabulares no mesmo esquema.
+### 2. Verificar a base
+- Identifique delimitador, cabeçalhos, tipos, moeda, período e granularidade.
+- Verifique registros vazios, duplicidades, datas inválidas, valores negativos indevidos, campos ausentes e inconsistências entre receita, custo e lucro.
+- Confirme se os períodos comparados têm a mesma duração e escopo.
+- Não descarte registros silenciosamente. Relate exclusões, correções e premissas.
+- Na interface, revise prévia e mapeamento; confirme a substituição somente quando a validação estiver sem erros.
+
+### 3. Calcular indicadores
+Use as fórmulas da seção Indicadores. Calcule tudo a partir do mesmo conjunto filtrado. Não some percentuais ou margens de grupos; recalcule a margem a partir dos valores agregados.
+
+### 4. Segmentar e comparar
+Analise por período, produto, categoria e região conforme a pergunta. Compare períodos equivalentes. Identifique contribuição para receita e lucro, concentração, variação absoluta e percentual. Trate bases pequenas e valores extremos com cautela.
+
+### 5. Interpretar
+Para cada achado, apresente valor, período, recorte, cálculo ou comparação e implicação. Separe:
+- **Fato:** diretamente calculado ou observado na base.
+- **Hipótese:** explicação possível ainda não comprovada.
+- **Recomendação:** ação proposta, com justificativa e indicador de acompanhamento.
+
+### 6. Recomendar e acompanhar
+Priorize ações por impacto esperado, esforço, risco e reversibilidade. Defina responsável, prazo e indicador somente quando o usuário fornecer ou aprovar esses parâmetros. Inclua critério de sucesso e necessidade de validação posterior.
+
+### 7. Entregar
+Estruture a resposta em: escopo e fonte; qualidade da base; resumo executivo; indicadores; variações e segmentos; achados; hipóteses; recomendações; limitações. Use tabelas quando facilitarem a comparação.
+
+## Indicadores de vendas
+- **Receita líquida:** soma de `sales` ou da coluna de receita líquida.
+- **Custos:** soma de `cogs`.
+- **Lucro bruto:** receita líquida menos custos. Se houver coluna de lucro, valide a igualdade antes de utilizá-la.
+- **Margem bruta:** lucro bruto ÷ receita líquida × 100. Se receita for zero, informe margem não aplicável.
+- **Unidades:** soma de unidades vendidas.
+- **Descontos:** soma de descontos registrados. Não subtrair novamente se a receita já for líquida.
+- **Receita média por unidade:** receita líquida ÷ unidades, quando unidades forem maiores que zero. Não chamar de ticket por pedido.
+- **Variação percentual:** (valor atual − valor anterior) ÷ valor anterior × 100. Se o valor anterior for zero, não calcule percentual; informe variação absoluta.
+- **Participação do segmento:** valor do segmento ÷ total do mesmo indicador × 100.
+
+## Dados de RH
+A rota `/rh` apresenta uma base demonstrativa independente. Conte empregados distintos, departamentos, projetos, dependentes e horas de alocação conforme filtros. Não some salários em registros repetidos de alocação. Não atribua moeda, período salarial, produtividade ou causalidade não fornecidos. Trate informações de pessoas como confidenciais mesmo quando anonimizadas.
+
+## Analisador local
+Quando o ambiente permitir executar Python 3, rode:
+
+```bash
+python scripts/insights_analyzer.py atlas-vendas.csv
+```
+
+Para analisar outro arquivo:
+
+```bash
+python scripts/insights_analyzer.py caminho/para/vendas.csv --top 10
+```
+
+O utilitário valida o esquema comercial, calcula indicadores e grupos por produto, categoria e região e retorna JSON. Ele não envia dados para serviços externos. Se não puder executar código, realize os cálculos explicitamente e informe a limitação.
+
+## Segurança
+- Solicite apenas os campos necessários à análise.
+- Não exponha dados pessoais, credenciais, tokens ou informações comerciais confidenciais em logs, exemplos ou relatórios públicos.
+- Não transmita arquivos a serviços externos sem autorização explícita.
+- Não sobrescreva a base original sem confirmação. Preserve uma cópia antes de substituir dados.
+- Não declare auditoria, certificação, conformidade regulatória ou garantia de resultado sem evidência formal.
