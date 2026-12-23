@@ -9,7 +9,7 @@
 - [x] Validar vendas com datas ISO e brasileiras e formatos numéricos brasileiro e internacional.
 - [x] Validar deduplicação de empregados e alocações por projeto.
 - [x] Adicionar testes automatizados para importação e base comparativa.
-- [x] Corrigir formatação para que o ESLint conclua sem erros.
+- [ ] Normalizar a formatação Prettier dos arquivos existentes para eliminar os erros atuais do ESLint.
 
 ## Pendências de evolução
 - [ ] Criar testes E2E com Playwright para importação, filtros, exportação e navegação.
