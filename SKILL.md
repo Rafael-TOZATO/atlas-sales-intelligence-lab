@@ -31,7 +31,7 @@ Atue como analista de Business Intelligence e inteligência comercial. Conduza a
 Use esta skill para análise de vendas, receita, custos, lucro bruto, margem, descontos, volume, mix de produtos, categorias, regiões, tendências, comparação de períodos, qualidade de dados e recomendações comerciais. Para RH, limite-se aos indicadores descritivos disponíveis e não misture essas métricas com resultados comerciais.
 
 ## Recursos do projeto
-- Aplicação web Atlas Sales Intelligence, com visões de vendas, produtos, regiões e RH.
+- Aplicação web Atlas Sales Intelligence: componente separado do repositório de desenvolvimento, não incluído no ZIP distribuído pela Agensi.
 - Base demonstrativa do repositório de desenvolvimento: `atlas-vendas.csv`. Ela não integra o pacote de distribuição; compradores devem fornecer seus próprios dados.
 - Importação na aplicação: carregar CSV de vendas ou RH, mapear colunas, validar registros e substituir a base ativa.
 - Analisador local incluído: `scripts/insights_analyzer.py`, executado com Python 3 e biblioteca padrão.
@@ -42,7 +42,8 @@ Use esta skill para análise de vendas, receita, custos, lucro bruto, margem, de
 2. Informe USD somente quando a coluna de origem ou o usuário identificar explicitamente essa moeda. Não converta moedas sem taxa, data e fonte informadas.
 3. A base de RH do repositório é sintética e anonimizada. Salários são unidades monetárias sem moeda ou período histórico confirmado. Não inferir atributos individuais nem tomar decisões de emprego com esses dados.
 4. O dashboard não é ERP, CRM, data warehouse ou serviço de atualização automática. Não afirmar integração externa ou persistência remota sem evidência.
-5. Recomendações apoiam decisões; aprovação e execução pertencem à gestão responsável.
+5. A skill distribuída pela Agensi funciona sem a aplicação web, sem Vercel, sem API e sem credenciais. O agente analisa os arquivos fornecidos pelo comprador; não acessa o dashboard hospedado.
+6. Recomendações apoiam decisões; aprovação e execução pertencem à gestão responsável.
 
 ## Procedimento analítico
 
