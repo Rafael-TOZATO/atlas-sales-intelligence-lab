@@ -10,7 +10,42 @@ export type Filters = { year: string; period: string; category: string; region: 
 export const initialFilters: Filters = { year: '2025', period: 'year', category: 'all', region: 'all' };
 const parsedSalesCsv = Papa.parse<Record<string, string>>(atlasSalesCsv, { header: true, delimiter: ';', skipEmptyLines: true });
 
-export const salesData: Sale[] = parsedSalesCsv.data.map((row, index) => ({
+const comparisonSales: Sale[] = [2024].flatMap(year =>
+  months.flatMap((_, month) =>
+    products.flatMap((product, p) =>
+      categories.flatMap((category, c) =>
+        regions.map((region, r) => {
+          const season = [0.72, 0.81, 0.91, 0.85, 0.97, 1.09, 0.95, 1.02, 1.18, 1.32, 1.22, 1.46][month] ?? 1;
+          const units = Math.round(
+            (126 + ((month * 29 + p * 43 + c * 17 + r * 31) % 136)) *
+              season *
+              ([1.7, 1.12, 0.98, 1.08, 0.9, 0.78][p] ?? 1) *
+              ([1.8, 1.1, 0.78, 0.65, 0.48][c] ?? 1),
+          );
+          const gross = units * (134 + p * 19 + c * 8);
+          const discounts = Math.round(gross * (0.035 + c * 0.012));
+          const sales = gross - discounts;
+          const cogs = Math.round(sales * (0.69 + p * 0.017 + c * 0.009));
+          return {
+            id: `2024-${month}-${p}-${c}-${r}`,
+            year,
+            month,
+            product,
+            category,
+            region,
+            units,
+            sales,
+            cogs,
+            discounts,
+            profit: sales - cogs,
+          };
+        }),
+      ),
+    ),
+  ),
+);
+
+export const salesData: Sale[] = [...comparisonSales, ...parsedSalesCsv.data.map((row, index) => ({
   id: `csv-${index + 1}`,
   year: Number(row['Ano']),
   month: months.findIndex(month => month.toLowerCase() === String(row['Mês']).toLowerCase()),
@@ -22,7 +57,7 @@ export const salesData: Sale[] = parsedSalesCsv.data.map((row, index) => ({
   cogs: Number(row['Custos USD']),
   discounts: Number(row['Descontos USD']),
   profit: Number(row['Lucro USD']),
-}));
+}))];
 
 export function filterSales(filters: Filters, year = Number(filters.year), source: Sale[] = salesData) {
   return source.filter(row => row.year === year && (filters.period === 'year' || (filters.period === 'h1' ? row.month < 6 : filters.period === 'h2' ? row.month >= 6 : row.month >= 9)) && (filters.category === 'all' || row.category === filters.category) && (filters.region === 'all' || row.region === filters.region));
