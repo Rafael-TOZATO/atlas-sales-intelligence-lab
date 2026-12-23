@@ -51,6 +51,32 @@ class AnalyzerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Colunas obrigatórias"):
             ANALYZER.read_csv(path)
 
+    def test_accepts_negative_gross_profit_when_costs_exceed_sales(self):
+        path = self.write_csv([
+            ["Ano", "Mês", "Produto", "Categoria", "Região", "Unidades", "Receita", "Custos", "Lucro"],
+            ["2025", "1", "Produto A", "Varejo", "Brasil", "10", "100", "130", "-30"],
+        ])
+        rows, _ = ANALYZER.read_csv(path)
+        result = ANALYZER.aggregate(rows)
+        self.assertEqual(result["gross_profit"], -30)
+        self.assertEqual(result["gross_margin_pct"], -30)
+
+    def test_rejects_duplicate_normalised_headers(self):
+        path = self.write_csv([
+            ["Ano", "Mês", "Produto", " produto ", "Categoria", "Região", "Unidades", "Receita", "Custos"],
+            ["2025", "1", "Produto A", "Produto A", "Varejo", "Brasil", "10", "100", "70"],
+        ])
+        with self.assertRaisesRegex(ValueError, "cabeçalhos vazios ou duplicados"):
+            ANALYZER.read_csv(path)
+
+    def test_rejects_impossible_calendar_dates(self):
+        path = self.write_csv([
+            ["Data", "Produto", "Categoria", "Região", "Unidades", "Receita", "Custos"],
+            ["2025-02-31", "Produto A", "Varejo", "Brasil", "10", "100", "70"],
+        ])
+        with self.assertRaisesRegex(ValueError, "data fora do calendário"):
+            ANALYZER.read_csv(path)
+
 
 if __name__ == "__main__":
     unittest.main()

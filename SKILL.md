@@ -35,7 +35,7 @@ Use esta skill para análise de vendas, receita, custos, lucro bruto, margem, de
 - Base demonstrativa do repositório de desenvolvimento: `atlas-vendas.csv`. Ela não integra o pacote de distribuição; compradores devem fornecer seus próprios dados.
 - Importação na aplicação: carregar CSV de vendas ou RH, mapear colunas, validar registros e substituir a base ativa.
 - Analisador local incluído: `scripts/insights_analyzer.py`, executado com Python 3 e biblioteca padrão.
-- Documentação: `docs/quickstart.md`, `docs/data-dictionary.md`, `docs/metrics-methodology.md` e `docs/security.md`.
+- Documentação: `docs/quickstart.md`, `docs/data-dictionary.md`, `docs/metrics-methodology.md`, `docs/security.md` e `docs/example-session.md`.
 
 ## Limites e proveniência
 1. Os dados demonstrativos do repositório não são transações reais, dados auditados ou resultados de empresa.

@@ -38,7 +38,7 @@ A aplicação inclui as rotas `/`, `/produtos`, `/regioes` e `/rh`. O dashboard 
 
 ## Executar localmente
 
-Requisitos: Node.js e npm.
+Requisitos: Node.js 24.x e npm 11.x.
 
 ```bash
 npm install
@@ -48,6 +48,7 @@ npm run dev
 Verificações:
 
 ```bash
+npm audit --audit-level=high
 npm run lint
 npm run typecheck
 npm test
@@ -74,7 +75,8 @@ O arquivo `SKILL.md` define o papel do agente, quando ativar, procedimento de an
 - `atlas-vendas.csv`: dataset comercial demonstrativo.
 - `scripts/insights_analyzer.py`: analisador CSV local.
 - `tests/`: testes automatizados do analisador.
-- `docs/`: guia rápido, dicionário de dados, metodologia e segurança.
+- `docs/`: guia rápido, dicionário de dados, metodologia, segurança e exemplo de sessão.
+- `docs/agensi-listing-copy.md`: texto revisado para atualização da publicação comercial.
 - `.github/workflows/`: pipeline de validação contínua.
 
 ## Dados, limites e governança

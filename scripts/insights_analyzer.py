@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import io
 import json
 import re
@@ -35,7 +36,7 @@ def normalise(value: str) -> str:
     return re.sub(r"[^a-z0-9]", "", "".join(ch for ch in raw if unicodedata.category(ch) != "Mn"))
 
 
-def parse_number(value: str, field: str, line: int) -> float:
+def parse_number(value: str, field: str, line: int, allow_negative: bool = False) -> float:
     raw = value.strip().replace("\u00a0", "").replace(" ", "")
     if not raw:
         raise ValueError(f"Linha {line}: campo {field} vazio.")
@@ -47,8 +48,9 @@ def parse_number(value: str, field: str, line: int) -> float:
         number = float(raw)
     except ValueError as exc:
         raise ValueError(f"Linha {line}: número inválido em {field}: {value!r}.") from exc
-    if not (number >= 0 and number < float("inf")):
-        raise ValueError(f"Linha {line}: {field} deve ser finito e não negativo.")
+    if not (-float("inf") < number < float("inf")) or (not allow_negative and number < 0):
+        qualifier = "finito" if allow_negative else "finito e não negativo"
+        raise ValueError(f"Linha {line}: {field} deve ser {qualifier}.")
     return number
 
 
@@ -63,6 +65,9 @@ def read_csv(path: Path) -> tuple[list[dict], dict]:
     reader = csv.DictReader(io.StringIO(text), dialect=dialect)
     if not reader.fieldnames:
         raise ValueError("CSV sem cabeçalho.")
+    normalised_headers = [normalise(h or "") for h in reader.fieldnames]
+    if any(not header for header in normalised_headers) or len(set(normalised_headers)) != len(normalised_headers):
+        raise ValueError("CSV contém cabeçalhos vazios ou duplicados.")
     headers = {normalise(h): h for h in reader.fieldnames if h}
     mapped = {key: next((headers[a] for a in aliases if a in headers), None) for key, aliases in ALIASES.items()}
     required = ("product", "category", "region", "units", "sales", "cogs")
@@ -90,8 +95,12 @@ def read_csv(path: Path) -> tuple[list[dict], dict]:
                 raise ValueError(f"Linha {line}: data inválida: {date!r}.")
             parts = [int(part) for part in match.groups()]
             year, month, day = (parts[0], parts[1], parts[2]) if iso else (parts[2], parts[1], parts[0])
-            if not 1 <= month <= 12 or not 1 <= day <= 31:
-                raise ValueError(f"Linha {line}: data fora do intervalo permitido.")
+            try:
+                datetime.date(year, month, day)
+            except ValueError as exc:
+                raise ValueError(f"Linha {line}: data fora do calendário: {date!r}.") from exc
+            if not 1900 <= year <= 9999:
+                raise ValueError(f"Linha {line}: ano fora do intervalo permitido.")
         else:
             try:
                 year = int(value("year"))
@@ -113,7 +122,7 @@ def read_csv(path: Path) -> tuple[list[dict], dict]:
         discounts = parse_number(value("discounts", "0") or "0", "descontos", line)
         profit = sales - cogs
         if mapped["profit"] and value("profit"):
-            supplied_profit = parse_number(value("profit"), "lucro", line)
+            supplied_profit = parse_number(value("profit"), "lucro", line, allow_negative=True)
             if abs(supplied_profit - profit) > 0.01:
                 raise ValueError(f"Linha {line}: lucro informado difere de receita menos custos.")
         rows.append({"year": year, "month": month, "product": product, "category": category,

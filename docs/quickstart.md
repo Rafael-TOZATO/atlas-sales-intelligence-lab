@@ -2,7 +2,7 @@
 
 ## Executar a aplicação localmente
 
-Requisitos: Node.js compatível com Vite 8 e npm. Na raiz do repositório:
+Requisitos: Node.js 24.x e npm 11.x. Na raiz do repositório:
 
 ```bash
 npm install
@@ -12,6 +12,7 @@ npm run dev
 Abra o endereço local informado pelo Vite. Para validar a entrega:
 
 ```bash
+npm audit --audit-level=high
 npm run lint
 npm run typecheck
 npm test
