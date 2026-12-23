@@ -2,7 +2,7 @@
 name: Insights Playground — Sales Intelligence
 description: Analisa dados comerciais e indicadores de vendas, identifica variações de receita, rentabilidade, mix de produtos e desempenho regional, valida bases CSV e transforma evidências em recomendações gerenciais verificáveis.
 summary: Transforma dados de vendas em indicadores, análises segmentadas e recomendações gerenciais rastreáveis.
-version: 1.0.0
+version: 1.1.0
 tags:
   - business-intelligence
   - sales-analytics
