@@ -12,6 +12,7 @@ npm run dev
 Abra o endereço local informado pelo Vite. Para validar a entrega:
 
 ```bash
+npm audit --audit-level=high
 npm run lint
 npm run typecheck
 npm test
