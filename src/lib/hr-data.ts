@@ -28,10 +28,10 @@ export const assignments: Assignment[] = [
   { employeeId: 'RH-007', project: 'Computerization', hours: 150 }, { employeeId: 'RH-007', project: 'Newbenefits', hours: 150 },
   { employeeId: 'RH-008', project: 'ProductZ', hours: 100 },
 ];
-export function filterHr(filters: HrFilters) {
-  const people = employees.filter(e => (filters.department === 'all' || e.department === filters.department) && (filters.sex === 'all' || e.sex === filters.sex) && (filters.project === 'all' || assignments.some(a => a.employeeId === e.id && a.project === filters.project)));
+export function filterHr(filters: HrFilters, source: { employees: Employee[]; assignments: Assignment[] } = { employees, assignments }) {
+  const people = source.employees.filter(e => (filters.department === 'all' || e.department === filters.department) && (filters.sex === 'all' || e.sex === filters.sex) && (filters.project === 'all' || source.assignments.some(a => a.employeeId === e.id && a.project === filters.project)));
   const ids = new Set(people.map(e => e.id));
-  const work = assignments.filter(a => ids.has(a.employeeId) && (filters.project === 'all' || a.project === filters.project));
+  const work = source.assignments.filter(a => ids.has(a.employeeId) && (filters.project === 'all' || a.project === filters.project));
   return { people, work };
 }
 export function summarizeHr({ people, work }: ReturnType<typeof filterHr>) {
