@@ -39,4 +39,4 @@ Transforme bases comerciais em análises verificáveis. A skill valida cabeçalh
 - Dados de RH e dados pessoais não fazem parte do escopo do analisador comercial.
 
 ## Observação de posicionamento
-A publicação atual utiliza o termo Dashboard. Para evitar expectativa de acesso a uma aplicação web hospedada, a descrição deve deixar explícito que o produto Agensi é uma Agent Skill com analisador CSV local. O dashboard React permanece no repositório de desenvolvimento como projeto demonstrativo independente.
+A publicação deve deixar explícito que a compra entrega o código-fonte completo para execução local, não hospedagem SaaS nem acesso a um serviço online gerenciado. O comprador instala as dependências e executa a aplicação em seu próprio ambiente.
