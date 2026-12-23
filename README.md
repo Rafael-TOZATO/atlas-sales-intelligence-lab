@@ -38,7 +38,7 @@ A aplicação inclui as rotas `/`, `/produtos`, `/regioes` e `/rh`. O dashboard 
 
 ## Executar localmente
 
-Requisitos: Node.js e npm.
+Requisitos: Node.js 24.x e npm 11.x.
 
 ```bash
 npm install
