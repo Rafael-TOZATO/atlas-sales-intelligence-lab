@@ -41,7 +41,7 @@ A aplicação inclui as rotas `/`, `/produtos`, `/regioes` e `/rh`. O dashboard 
 Requisitos: Node.js 24.x e Bun 1.4 ou superior. npm 11 também é aceito.
 
 ```bash
-bun install --frozen-lockfile
+bun install
 bun run dev
 ```
 
