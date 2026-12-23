@@ -20,7 +20,7 @@
 
 # Insights Playground — Atlas Sales Intelligence
 
-Ecossistema de inteligência comercial para exploração de vendas, análise de rentabilidade, comparação de produtos e regiões e interpretação de KPIs. O repositório reúne uma aplicação web interativa e uma Agent Skill com procedimento analítico reproduzível.
+Ecossistema de inteligência comercial para exploração de vendas, análise de rentabilidade, comparação de produtos e regiões e interpretação de KPIs. O pacote comercial reúne a aplicação web interativa completa, a Agent Skill e um analisador Python local com procedimento analítico reproduzível.
 
 ## Capacidades
 
