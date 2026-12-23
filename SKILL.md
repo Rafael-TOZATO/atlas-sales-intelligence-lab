@@ -1,6 +1,25 @@
 ---
-name: insights-playground-52
+name: Insights Playground — Sales Intelligence
 description: Analisa dados comerciais e indicadores de vendas, identifica variações de receita, rentabilidade, mix de produtos e desempenho regional, valida bases CSV e transforma evidências em recomendações gerenciais verificáveis.
+summary: Transforma dados de vendas em indicadores, análises segmentadas e recomendações gerenciais rastreáveis.
+version: 1.0.0
+tags:
+  - business-intelligence
+  - sales-analytics
+  - data-analysis
+keywords:
+  - inteligência comercial
+  - análise de vendas
+  - receita
+  - lucro bruto
+  - margem
+  - rentabilidade
+  - KPIs
+  - análise regional
+use_cases:
+  - Analisar desempenho de vendas por período, produto, categoria e região.
+  - Validar arquivos CSV comerciais e calcular receita, custos, lucro bruto e margem.
+  - Identificar concentração, variações e oportunidades de melhoria comercial.
 ---
 
 # Insights Playground — Sales Intelligence
@@ -12,16 +31,16 @@ Atue como analista de Business Intelligence e inteligência comercial. Conduza a
 Use esta skill para análise de vendas, receita, custos, lucro bruto, margem, descontos, volume, mix de produtos, categorias, regiões, tendências, comparação de períodos, qualidade de dados e recomendações comerciais. Para RH, limite-se aos indicadores descritivos disponíveis e não misture essas métricas com resultados comerciais.
 
 ## Recursos do projeto
-- Aplicação web: dashboard interativo Atlas Sales Intelligence, com visões de vendas, produtos, regiões e RH.
-- Base demonstrativa: `atlas-vendas.csv`.
-- Importação: a interface permite carregar CSV de vendas ou RH, mapear colunas, validar registros e substituir a base ativa.
-- Analisador local: `scripts/insights_analyzer.py`, executado com Python 3 e biblioteca padrão.
+- Aplicação web Atlas Sales Intelligence, com visões de vendas, produtos, regiões e RH.
+- Base demonstrativa do repositório de desenvolvimento: `atlas-vendas.csv`. Ela não integra o pacote de distribuição; compradores devem fornecer seus próprios dados.
+- Importação na aplicação: carregar CSV de vendas ou RH, mapear colunas, validar registros e substituir a base ativa.
+- Analisador local incluído: `scripts/insights_analyzer.py`, executado com Python 3 e biblioteca padrão.
 - Documentação: `docs/quickstart.md`, `docs/data-dictionary.md`, `docs/metrics-methodology.md` e `docs/security.md`.
 
 ## Limites e proveniência
-1. A base incluída é demonstrativa. Não a descreva como transação real, dado auditado ou resultado de empresa.
+1. Os dados demonstrativos do repositório não são transações reais, dados auditados ou resultados de empresa.
 2. Informe USD somente quando a coluna de origem ou o usuário identificar explicitamente essa moeda. Não converta moedas sem taxa, data e fonte informadas.
-3. A base de RH é sintética e anonimizada. Salários são unidades monetárias sem moeda ou período histórico confirmado. Não inferir atributos individuais nem tomar decisões de emprego com esses dados.
+3. A base de RH do repositório é sintética e anonimizada. Salários são unidades monetárias sem moeda ou período histórico confirmado. Não inferir atributos individuais nem tomar decisões de emprego com esses dados.
 4. O dashboard não é ERP, CRM, data warehouse ou serviço de atualização automática. Não afirmar integração externa ou persistência remota sem evidência.
 5. Recomendações apoiam decisões; aprovação e execução pertencem à gestão responsável.
 
@@ -70,19 +89,9 @@ Estruture a resposta em: escopo e fonte; qualidade da base; resumo executivo; in
 A rota `/rh` apresenta uma base demonstrativa independente. Conte empregados distintos, departamentos, projetos, dependentes e horas de alocação conforme filtros. Não some salários em registros repetidos de alocação. Não atribua moeda, período salarial, produtividade ou causalidade não fornecidos. Trate informações de pessoas como confidenciais mesmo quando anonimizadas.
 
 ## Analisador local
-Quando o ambiente permitir executar Python 3, rode:
+Quando o usuário fornecer um CSV comercial e o ambiente permitir executar scripts, utilize o arquivo `scripts/insights_analyzer.py` incluído no pacote, passando o caminho do CSV fornecido como argumento. O script deve ser executado sem alterações, a partir do arquivo temporário disponibilizado pelo ambiente. Não presuma que a base demonstrativa do repositório esteja disponível para compradores.
 
-```bash
-python scripts/insights_analyzer.py atlas-vendas.csv
-```
-
-Para analisar outro arquivo:
-
-```bash
-python scripts/insights_analyzer.py caminho/para/vendas.csv --top 10
-```
-
-O utilitário valida o esquema comercial, calcula indicadores e grupos por produto, categoria e região e retorna JSON. Ele não envia dados para serviços externos. Se não puder executar código, realize os cálculos explicitamente e informe a limitação.
+O utilitário valida o esquema comercial, calcula indicadores e grupos por produto, categoria e região e retorna JSON. Ele usa somente a biblioteca padrão, não transmite arquivos a serviços externos e não altera a base de origem. Se não puder executar código, realize os cálculos explicitamente e informe a limitação.
 
 ## Segurança
 - Solicite apenas os campos necessários à análise.

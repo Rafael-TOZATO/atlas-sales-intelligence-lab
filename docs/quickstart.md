@@ -1,6 +1,6 @@
 # Guia rápido
 
-## Executar localmente
+## Executar a aplicação localmente
 
 Requisitos: Node.js compatível com Vite 8 e npm. Na raiz do repositório:
 
@@ -26,7 +26,7 @@ python3 -m unittest discover -s tests -v
 - `/regioes`: distribuição e desempenho regional.
 - `/rh`: indicadores demonstrativos de pessoas e alocações, em modelo separado.
 
-## Importar CSV
+## Importar CSV na aplicação
 
 1. Abra o diálogo de importação no dashboard.
 2. Selecione um CSV de vendas ou RH.
@@ -37,20 +37,10 @@ python3 -m unittest discover -s tests -v
 
 Limites atuais: 20 MB e 50.000 registros por arquivo. Para vendas, informe data ou ano e mês, produto, categoria, região, unidades, receita e custos. Descontos e lucro são opcionais; quando o lucro não for fornecido, a aplicação calcula receita menos custos.
 
-## Análise por agente
+## Analisar um CSV com a Agent Skill
 
-Consulte `SKILL.md` para o procedimento analítico. O analisador local pode ser executado com:
-
-```bash
-python3 scripts/insights_analyzer.py atlas-vendas.csv
-```
-
-A saída é JSON e pode ser redirecionada para arquivo:
-
-```bash
-python3 scripts/insights_analyzer.py atlas-vendas.csv > analise.json
-```
+O comprador deve fornecer um CSV comercial autorizado. O agente utiliza o script incluído no pacote, executando-o sem alterações com o caminho do arquivo fornecido como argumento. O script não depende da base de demonstração do repositório, não transmite dados e não modifica o arquivo de origem.
 
 ## Dados demonstrativos
 
-A base de vendas e o modelo de RH incluídos são demonstrativos. Não representam dados empresariais auditados nem devem fundamentar decisões reais sem substituição por dados autorizados e validação independente.
+A base de vendas e o modelo de RH incluídos no repositório de desenvolvimento são demonstrativos. Não representam dados empresariais auditados nem devem fundamentar decisões reais sem substituição por dados autorizados e validação independente.
