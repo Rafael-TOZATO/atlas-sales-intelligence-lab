@@ -48,6 +48,7 @@ npm run dev
 Verificações:
 
 ```bash
+npm audit --audit-level=high
 npm run lint
 npm run typecheck
 npm test
