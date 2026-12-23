@@ -31,8 +31,8 @@ Atue como analista de Business Intelligence e inteligência comercial. Conduza a
 Use esta skill para análise de vendas, receita, custos, lucro bruto, margem, descontos, volume, mix de produtos, categorias, regiões, tendências, comparação de períodos, qualidade de dados e recomendações comerciais. Para RH, limite-se aos indicadores descritivos disponíveis e não misture essas métricas com resultados comerciais.
 
 ## Recursos do projeto
-- Aplicação web Atlas Sales Intelligence: componente separado do repositório de desenvolvimento, não incluído no ZIP distribuído pela Agensi.
-- Base demonstrativa do repositório de desenvolvimento: `atlas-vendas.csv`. Ela não integra o pacote de distribuição; compradores devem fornecer seus próprios dados.
+- Aplicação web completa Atlas Sales Intelligence em React, TypeScript e Vite, incluída no ZIP de distribuição junto com a Agent Skill.
+- Base demonstrativa `atlas-vendas.csv`, incluída no pacote para demonstração; compradores podem substituí-la por dados próprios autorizados.
 - Importação na aplicação: carregar CSV de vendas ou RH, mapear colunas, validar registros e substituir a base ativa.
 - Analisador local incluído: `scripts/insights_analyzer.py`, executado com Python 3 e biblioteca padrão.
 - Documentação: `docs/quickstart.md`, `docs/data-dictionary.md`, `docs/metrics-methodology.md`, `docs/security.md` e `docs/example-session.md`.
@@ -42,7 +42,7 @@ Use esta skill para análise de vendas, receita, custos, lucro bruto, margem, de
 2. Informe USD somente quando a coluna de origem ou o usuário identificar explicitamente essa moeda. Não converta moedas sem taxa, data e fonte informadas.
 3. A base de RH do repositório é sintética e anonimizada. Salários são unidades monetárias sem moeda ou período histórico confirmado. Não inferir atributos individuais nem tomar decisões de emprego com esses dados.
 4. O dashboard não é ERP, CRM, data warehouse ou serviço de atualização automática. Não afirmar integração externa ou persistência remota sem evidência.
-5. A skill distribuída pela Agensi funciona sem a aplicação web, sem Vercel, sem API e sem credenciais. O agente analisa os arquivos fornecidos pelo comprador; não acessa o dashboard hospedado.
+5. A skill distribuída pela Agensi inclui a aplicação web completa e o analisador CSV local. O comprador pode executar a aplicação localmente com Node.js 24 e Bun 1.4 ou npm 11, ou utilizar o analisador Python diretamente pelo agente. Nenhum dos fluxos exige Vercel, API externa ou credenciais.
 6. Recomendações apoiam decisões; aprovação e execução pertencem à gestão responsável.
 
 ## Procedimento analítico
@@ -90,7 +90,7 @@ Estruture a resposta em: escopo e fonte; qualidade da base; resumo executivo; in
 A rota `/rh` apresenta uma base demonstrativa independente. Conte empregados distintos, departamentos, projetos, dependentes e horas de alocação conforme filtros. Não some salários em registros repetidos de alocação. Não atribua moeda, período salarial, produtividade ou causalidade não fornecidos. Trate informações de pessoas como confidenciais mesmo quando anonimizadas.
 
 ## Analisador local
-Quando o usuário fornecer um CSV comercial e o ambiente permitir executar scripts, utilize o arquivo `scripts/insights_analyzer.py` incluído no pacote, passando o caminho do CSV fornecido como argumento. O script deve ser executado sem alterações, a partir do arquivo temporário disponibilizado pelo ambiente. Não presuma que a base demonstrativa do repositório esteja disponível para compradores.
+Quando o usuário fornecer um CSV comercial e o ambiente permitir executar scripts, utilize o arquivo `scripts/insights_analyzer.py` incluído no pacote, passando o caminho do CSV fornecido como argumento. Para abrir a aplicação web, siga `docs/quickstart.md` e importe o CSV pela interface. O script deve ser executado sem alterações, a partir do arquivo temporário disponibilizado pelo ambiente. Não presuma que a base demonstrativa do repositório esteja disponível para compradores.
 
 O utilitário valida o esquema comercial, calcula indicadores e grupos por produto, categoria e região e retorna JSON. Ele usa somente a biblioteca padrão, não transmite arquivos a serviços externos e não altera a base de origem. Se não puder executar código, realize os cálculos explicitamente e informe a limitação.
 

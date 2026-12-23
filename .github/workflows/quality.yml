@@ -14,31 +14,33 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 24
+          bun-version: latest
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: npm install
+        run: bun install
+      - name: Apply safe transitive dependency patches
+        run: bun audit fix
       - name: Dependency audit
-        run: npm audit --audit-level=high
+        run: bun audit --audit-level=high
       - name: Lint
-        run: npm run lint
+        run: bun run lint
       - name: Typecheck
-        run: npm run typecheck
+        run: bun run typecheck
       - name: Frontend tests
-        run: npm test
+        run: bun run test
       - name: Analyzer tests
         run: python -m unittest discover -s tests -v
       - name: Production build
-        run: npm run build
-      - name: Package Agent Skill
-        run: npm run package:skill
-      - name: Upload Agent Skill ZIP
+        run: bun run build
+      - name: Package complete app and Agent Skill
+        run: bun run package:skill
+      - name: Upload Agensi ZIP
         uses: actions/upload-artifact@v4
         with:
           name: insights-playground-52-agensi-skill
