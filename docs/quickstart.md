@@ -5,7 +5,7 @@
 Requisitos: Node.js 24.x e Bun 1.4 ou superior. npm 11 também é aceito. Na raiz do repositório:
 
 ```bash
-bun install --frozen-lockfile
+bun install
 bun run dev
 ```
 
