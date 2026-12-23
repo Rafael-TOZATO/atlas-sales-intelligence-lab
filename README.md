@@ -19,7 +19,37 @@ O **Insights Playground** é um ecossistema analítico interativo de alta perfor
 ## 📊 Principais Funcionalidades & Métricas
 * **Visão Geral de Vendas:** Acompanhamento dinâmico de Receita Total, Lucro Bruto, Unidades Vendidas e Margem de Lucro comparativas anuais.
 * **Filtros Inteligentes:** Segmentação de dados customizada por ano (ex: 2025 vs 2024), categorias comerciais e regiões geográficas.
-* **Exportação e Análise:** Ferramentas integradas para exportação de dados via CSV e redefinição de parâmetros analíticos.
+* **Exportação e Análise:** Exportação dos dados filtrados via CSV e redefinição de parâmetros analíticos.
+* **Importação validada:** Upload local de CSV com detecção de separador, seleção de formato numérico, mapeamento de colunas, prévia e validação antes de substituir a base.
+* **Recursos Humanos:** Indicadores de empregados, departamentos, projetos, dependentes e horas, com importação de dados estruturados.
+
+## Importação de dados e critérios de validação
+
+- **Vendas:** data ou ano e mês, produto, categoria, região, unidades, receita líquida e custos. Descontos são opcionais.
+- **Recursos Humanos:** identificador, departamento, sexo, salário e dependentes. Projeto e horas são opcionais, mas devem ser mapeados em conjunto.
+- Arquivos CSV limitados a 20 MB e 50.000 registros.
+- Suporte a separadores vírgula, ponto e vírgula e tabulação, além de formatos numéricos brasileiro e internacional.
+- A base atual é preservada quando há erros de validação.
+- Os dados importados permanecem somente na sessão atual do navegador e não são enviados pelo fluxo de importação a um serviço remoto.
+
+## Origem dos dados e limitações
+
+- O arquivo `atlas-vendas.csv` contém dados demonstrativos de vendas de 2025.
+- A comparação com 2024 utiliza uma linha de base sintética para demonstração; não representa histórico real de uma organização.
+- A base de Recursos Humanos incluída no projeto também é simulada.
+- Não há integração pronta com ERP, CRM, banco de dados ou streaming em tempo real.
+- Indicadores dependem da qualidade, da moeda, da unidade e do período dos dados fornecidos. Valide os resultados antes de decisões comerciais, financeiras ou de RH.
+
+## Verificação técnica
+
+```bash
+bun install --frozen-lockfile
+bun run lint
+bun run test
+bun run build
+```
+
+O projeto inclui testes automatizados para validação de CSV de vendas e RH, consistência dos dados e comparação anual. O fluxo E2E de navegador ainda está pendente.
 
 ## 🛠️ Tecnologias Utilizadas
 * **Frontend & UI:** React, TypeScript, Tailwind CSS, Vite.
@@ -40,7 +70,7 @@ O projeto adota uma estrutura moderna de controle de fluxo para desenvolvimento 
 
 Se preferir rodar o projeto em sua máquina local, certifique-se de ter o [Node.js e npm](https://github.com/nvm-sh/nvm#installing-and-updating) instalados.
 
-* **Live App:** [https://aurora-bi-dio.lovable.app](https://aurora-bi-dio.lovable.app)
+* **Publicação web:** a implantação pública precisa ser sincronizada com a versão atual do repositório antes de ser utilizada como demonstração comercial.
 
 <p align="center">
   <b>Rafael Ornelas Tozato</b><br>

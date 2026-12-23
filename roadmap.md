@@ -1,10 +1,19 @@
-# Dashboard analítico
-- [x] Criar dados locais simulados coerentes com os relatórios anexados.
+# Roadmap — Insights Playground / Atlas Sales Intelligence
+
+## Concluído
+- [x] Criar dados locais demonstrativos coerentes com o escopo analítico.
 - [x] Implementar visão geral, produtos e regiões com filtros e tabela detalhada.
-- [x] Aplicar azul escuro, cinza chumbo e azul royal, sem verde; bordas sutis, sombras suaves e botões com hover.
-- [x] Verificar cálculos, interações e apresentação.
-- [x] Analisar o repositório fornecido e adicionar Recursos Humanos com métricas, filtros, gráficos e exportação no padrão atual.
-- [x] Corrigir erros da prévia e validar a nova seção.
-- [ ] Implementar importação CSV de vendas e RH com mapeamento, prévia e validação integral antes da substituição.
-- [ ] Integrar dados importados aos filtros, métricas, gráficos e exportações de todas as abas.
-- [ ] Testar importações válidas e inválidas e verificar as telas.
+- [x] Implementar Recursos Humanos com métricas, filtros, gráficos e exportação.
+- [x] Criar importação CSV de vendas e RH com mapeamento, prévia e validação integral.
+- [x] Integrar dados importados aos filtros, métricas, gráficos e exportações.
+- [x] Validar vendas com datas ISO e brasileiras e formatos numéricos brasileiro e internacional.
+- [x] Validar deduplicação de empregados e alocações por projeto.
+- [x] Adicionar testes automatizados para importação e base comparativa.
+- [x] Corrigir formatação para que o ESLint conclua sem erros.
+
+## Pendências de evolução
+- [ ] Criar testes E2E com Playwright para importação, filtros, exportação e navegação.
+- [ ] Implementar persistência opcional e autorizada, mantendo importação local como padrão.
+- [ ] Avaliar divisão de bundles para reduzir o chunk de gráficos acima de 500 kB.
+- [ ] Sincronizar e validar a implantação pública após a integração da branch.
+- [ ] Atualizar o pacote da publicação Agensi com a versão validada.
