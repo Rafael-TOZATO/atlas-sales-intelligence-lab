@@ -7,6 +7,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist" / "insights-playground-52-agensi.zip"
 ROOT_FILES = [
     "README.md",
+    ".gitignore",
+    ".prettierignore",
+    ".prettierrc",
     "SKILL.md",
     "AGENTS.md",
     "package.json",
