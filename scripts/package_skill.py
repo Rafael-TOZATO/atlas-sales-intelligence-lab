@@ -9,6 +9,7 @@ INCLUDE = [
     "SKILL.md",
     "scripts/insights_analyzer.py",
     "docs/quickstart.md",
+    "docs/example-session.md",
     "docs/data-dictionary.md",
     "docs/metrics-methodology.md",
     "docs/security.md",
